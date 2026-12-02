@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grain &amp; Light — Film Photography Supply</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <div class="brand-text">
+        <span class="brand-name">GRAIN &amp; LIGHT</span>
+        <span class="brand-sub">Film Photography Supply</span>
+      </div>
+    </div>
+    <button class="cart-toggle" id="cartToggle" aria-label="Open cart">
+      <span class="canister">
+        <span class="canister-cap"></span>
+      </span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">EST. ROLL NO. 001 — SINCE THE DARKROOM</p>
+    <h1 class="hero-title">Shoot slower.<br>See more.</h1>
+    <p class="hero-copy">Cameras, film stock, and darkroom chemistry for people who'd rather wait a week for the negatives than see the shot instantly.</p>
+  </div>
+  <div class="hero-strip" aria-hidden="true">
+    <div class="sprocket-row"></div>
+  </div>
+</section>
+
+<!-- ===== CONTROLS ===== -->
+<section class="controls">
+  <div class="controls-inner">
+    <div class="dial-group" id="categoryChips">
+      <button class="chip is-active" data-category="all">ALL</button>
+      <button class="chip" data-category="Cameras">CAMERAS</button>
+      <button class="chip" data-category="Film">FILM</button>
+      <button class="chip" data-category="Darkroom">DARKROOM</button>
+      <button class="chip" data-category="Accessories">ACCESSORIES</button>
+    </div>
+
+    <div class="controls-right">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Search the catalog…" aria-label="Search products">
+      </div>
+      <div class="sort-wrap">
+        <label for="sortSelect" class="sort-label">SORT</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUCT GRID / CONTACT SHEET ===== -->
+<main class="contact-sheet">
+  <div class="sheet-header">
+    <span class="sheet-title">CONTACT SHEET</span>
+    <span class="sheet-meta" id="resultCount">12 frames</span>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+  <p class="no-results" id="noResults" hidden>No frames match that search. Try a different term or category.</p>
+</main>
+
+<footer class="site-footer">
+  <p>Grain &amp; Light — every order is developed, not just shipped.</p>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="cart-drawer-header">
+    <span class="cart-drawer-title">YOUR ROLL</span>
+    <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-empty" id="cartEmpty">
+    <p>No frames exposed yet.</p>
+    <p class="cart-empty-sub">Add something from the contact sheet.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>SUBTOTAL</span>
+      <span id="cartSubtotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>DEVELOP ORDER →</button>
+  </div>
+</aside>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal" id="checkoutModal">
+    <button class="modal-close" id="checkoutClose" aria-label="Close checkout">✕</button>
+
+    <div id="checkoutForm">
+      <p class="modal-eyebrow">FRAME 01 / 01 — FINAL EXPOSURE</p>
+      <h2 class="modal-title">Complete your order</h2>
+      <form id="orderForm">
+        <label class="field">
+          <span>Name</span>
+          <input type="text" id="custName" required placeholder="Ansel Adams">
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="custEmail" required placeholder="ansel@example.com">
+        </label>
+        <label class="field">
+          <span>Shipping address</span>
+          <input type="text" id="custAddress" required placeholder="1 Yosemite Valley Rd">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Card number</span>
+            <input type="text" id="custCard" required placeholder="4242 4242 4242 4242" maxlength="19">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field field-small">
+            <span>Expiry</span>
+            <input type="text" id="custExpiry" required placeholder="MM/YY" maxlength="5">
+          </label>
+          <label class="field field-small">
+            <span>CVC</span>
+            <input type="text" id="custCvc" required placeholder="123" maxlength="4">
+          </label>
+        </div>
+        <p class="modal-note">This is a mock checkout — no real payment is processed and no card data is stored.</p>
+        <div class="modal-total-row">
+          <span>TOTAL DUE</span>
+          <span id="modalTotal">$0.00</span>
+        </div>
+        <button type="submit" class="submit-btn">CONFIRM &amp; EXPOSE</button>
+      </form>
+    </div>
+
+    <div id="checkoutSuccess" hidden>
+      <p class="modal-eyebrow">DEVELOPED</p>
+      <h2 class="modal-title">Order confirmed</h2>
+      <p class="success-copy">Your roll <strong id="orderNumber">#GL-0000</strong> is in the darkroom. A confirmation has been sent to <strong id="orderEmail"></strong>.</p>
+      <button class="submit-btn" id="continueShoppingBtn">CONTINUE SHOPPING</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AI SUPPORT CHAT ===== -->
+<button class="chat-fab" id="chatFab" aria-label="Open assistant">
+  <span class="chat-fab-icon">◐</span>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-panel-header">
+    <div>
+      <span class="chat-panel-title">DARKROOM ASSISTANT</span>
+      <span class="chat-panel-sub">Ask about film, cameras, or your order</span>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="Close assistant">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg chat-msg-bot">
+      Hey — I'm the Grain &amp; Light assistant. Ask me things like "what film should I use at night?" or "what's the difference between the FM2 and the K1000?"
+    </div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Type a question…" aria-label="Chat message">
+    <button id="chatSend" aria-label="Send message">→</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
